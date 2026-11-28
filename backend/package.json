@@ -1,0 +1,28 @@
+{
+  "name": "university-enrollment-backend",
+  "version": "1.0.0",
+  "description": "Backend API and Prerequisite Validation Engine for University Course Enrollment System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/scripts/seedDatabase.js"
+  },
+  "keywords": [
+    "dbms",
+    "university",
+    "enrollment",
+    "mysql",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0"
+  }
+}
