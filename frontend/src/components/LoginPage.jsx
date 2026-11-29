@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import api from '../api/client';
 import { GraduationCap, Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
 export default function LoginPage() {
@@ -54,21 +55,12 @@ export default function LoginPage() {
         ...(regData.role === 'STUDENT' ? { roll_number: regData.roll_or_emp } : { employee_id: regData.roll_or_emp }),
       };
 
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || 'Registration failed.');
-      }
+      await api.post('/auth/register', payload);
 
       // Auto login with new account
       await login(regData.email, regData.password);
     } catch (err) {
-      setError(err.message || 'Registration failed.');
+      setError(err.response?.data?.message || err.message || 'Registration failed.');
     } finally {
       setLoading(false);
     }
